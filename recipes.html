@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes | Go Healthy</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cursor.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <a href="index.html" style="text-decoration:none;">
+                <div class="logo-text">Go <span>Healthy</span></div>
+            </a>
+        </div>
+
+        <div class="nav-links">
+            <a href="recipes.html" class="nav-link" style="color:var(--primary-green);">Recipes</a>
+            <a href="Mealplanner.html" class="nav-link">Meal Planner</a>
+            <a href="#" class="nav-link open-chatbot">Nutri AI</a>
+            <a href="sign_in.html" class="nav-link">Sign In</a>
+
+            <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Dark Mode">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="display:none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="search-container animate-fade-up">
+        <h1 style="margin-bottom: 20px; font-weight: 800;">Find Healthy <span
+                style="color:var(--primary-green);">Recipes</span></h1>
+
+        <input type="text" id="query" class="form-input" placeholder="Search recipes (e.g., Pasta, Avocado Toast)"
+            style="max-width: 500px;">
+        <br>
+        <button onclick="searchRecipes()" class="btn-primary" style="margin-top: 10px;">Search Recipes</button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs animate-fade-up delay-1">
+        <button class="tab-btn active" onclick="filterType('all')">All</button>
+        <button class="tab-btn" onclick="filterType('breakfast')">Breakfast</button>
+        <button class="tab-btn" onclick="filterType('main course')">Lunch/Dinner</button>
+        <button class="tab-btn" onclick="filterType('snack')">Snacks</button>
+    </div>
+
+    <div class="recipes-grid animate-fade-up delay-2" id="recipes">
+        <!-- Recipes will be injected here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="cursor.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        const SPOONACULAR_API_KEY = "ea03c1a1e4fa49abb622cdc3d60b0b27";
+        const CALORIE_NINJAS_API_KEY = "i86x7Vl/KVp4J/MBIvmZTw==dZoq9FE41tqhrDCQ";
+        let currentType = 'all';
+
+        // Load recipes automatically
+        window.onload = () => {
+            loadDefaultRecipes();
+        };
+
+        function filterType(type) {
+            currentType = type;
+            // Update active tab UI
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.innerText.toLowerCase() === type || (type === 'main course' && btn.innerText.includes('Lunch')) || (type === 'all' && btn.innerText === 'All')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            if (type === 'all') {
+                loadDefaultRecipes();
+            } else {
+                searchRecipes(type);
+            }
+        }
+
+        async function loadDefaultRecipes() {
+            const url = `https://api.spoonacular.com/recipes/random?number=9&apiKey=${SPOONACULAR_API_KEY}`;
+            const res = await fetch(url);
+            const data = await res.json();
+            displayRecipes(data.recipes);
+        }
+
+        async function searchRecipes(typeOverride = null) {
+            let query = document.getElementById("query").value;
+            let typeParam = '';
+
+            if (typeOverride && typeof typeOverride === 'string') {
+                typeParam = `&type=${typeOverride}`;
+            } else if (currentType !== 'all') {
+                typeParam = `&type=${currentType}`;
+            }
+
+            // Spoonacular 'complexSearch'
+            const url = `https://api.spoonacular.com/recipes/complexSearch?query=${query}${typeParam}&number=9&addRecipeInformation=true&apiKey=${SPOONACULAR_API_KEY}`;
+
+            const res = await fetch(url);
+            const data = await res.json();
+            displayRecipes(data.results);
+        }
+
+        function displayRecipes(recipes) {
+            const recipesDiv = document.getElementById("recipes");
+            recipesDiv.innerHTML = "";
+
+            if (!recipes || recipes.length === 0) {
+                recipesDiv.innerHTML = "<p style='text-align:center; grid-column: 1/-1;'>No recipes found.</p>";
+                return;
+            }
+
+            recipes.forEach(recipe => {
+                const ingredients = recipe.extendedIngredients
+                    ? recipe.extendedIngredients.map(i => i.name).slice(0, 3).join(", ")
+                    : "See details";
+
+                const card = document.createElement("div");
+                card.className = "glass-card";
+
+                const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(recipe.title + " recipe")}`;
+
+                // Nutrition Placeholder
+                const nutritionId = `nutri-${recipe.id}`;
+
+                card.innerHTML = `
+                    <div style="position:relative;">
+                        <img src="${recipe.image}" alt="${recipe.title}">
+                        <div style="position:absolute; top:10px; right:10px; background:white; padding:4px 8px; border-radius:12px; font-size:12px; font-weight:bold; color:var(--deep-green);">
+                            ${recipe.dishTypes ? recipe.dishTypes[0] : 'Recipe'}
+                        </div>
+                    </div>
+                    <div class="glass-card-content">
+                        <h3 style="margin: 0 0 10px 0; font-size: 1.1em; color:var(--text-main);">${recipe.title}</h3>
+                        <p style="font-size: 0.85em; color: var(--text-secondary); margin-bottom:15px;">
+                            <b>Ingredients:</b> ${ingredients}...
+                        </p>
+                        
+                        <div id="${nutritionId}" style="background:var(--bg-light); padding:10px; border-radius:8px; font-size:0.8em; margin-bottom:15px;">
+                            Loading nutrition...
+                        </div>
+
+                        <a href="${videoUrl}" target="_blank" style="font-size:0.9em; font-weight:600; color:var(--primary-green); text-decoration:none; display:flex; align-items:center; gap:5px;">
+                            Watch Video <span>&rarr;</span>
+                        </a>
+                    </div>
+                `;
+
+                recipesDiv.appendChild(card);
+
+                setTimeout(() => {
+                    fetchNutrition(ingredients, recipe.id);
+                }, 500);
+            });
+        }
+
+        async function fetchNutrition(ingredients, id) {
+            // Simplified nutrition fetching to avoid hitting limits or complex parsing errors
+            if (!ingredients || ingredients === "See details") {
+                document.getElementById(`nutri-${id}`).innerHTML = "N/A";
+                return;
+            }
+
+            // Using just the first ingredient for demo if string is too long, or use title
+            // Ideally we'd loop, but for now let's query the specific string
+            const url = `https://api.calorieninjas.com/v1/nutrition?query=${encodeURIComponent(ingredients)}`;
+
+            try {
+                const res = await fetch(url, {
+                    headers: { "X-Api-Key": CALORIE_NINJAS_API_KEY }
+                });
+
+                const data = await res.json();
+
+                if (!data.items || !data.items.length) {
+                    document.getElementById(`nutri-${id}`).innerHTML = "Nutrition info unavailable";
+                    return;
+                }
+
+                let calories = 0, protein = 0;
+                data.items.forEach(i => {
+                    calories += i.calories;
+                    protein += i.protein_g;
+                });
+
+                document.getElementById(`nutri-${id}`).innerHTML = `
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>🔥 ${calories.toFixed(0)} kcal</span>
+                        <span>💪 ${protein.toFixed(1)}g Protein</span>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.log(error);
+                document.getElementById(`nutri-${id}`).innerHTML = "Info unavailable";
+            }
+        }
+    </script>
+</body>
+
+</html>

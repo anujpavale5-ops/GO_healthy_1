@@ -1,0 +1,112 @@
+/* RESET */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  transition: 0.4s;
+}
+
+/* 🌿 BACKGROUND */
+.food-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  animation: bgSlide 20s infinite;
+  background-size: cover;
+  background-position: center;
+}
+
+.food-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.75);
+}
+
+@keyframes bgSlide {
+  0% { background-image: url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd"); }
+  50% { background-image: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836"); }
+  100% { background-image: url("https://images.unsplash.com/photo-1498837167922-ddd27525d352"); }
+}
+
+/* 🍅 FLOATING ICONS */
+.floating-icons {
+  position: fixed;
+  inset: 0;
+  font-size: 40px;
+  opacity: 0.15;
+  pointer-events: none;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-100vh); }
+}
+
+/* 🧊 GLASS */
+.glass {
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.glass-card img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* HERO */
+.hero {
+  padding: 100px 20px;
+}
+
+.hero span {
+  color: #04E069;
+}
+
+/* BRAND */
+.brand {
+  color: #04E069;
+}
+
+.brand span {
+  color: #025940;
+}
+
+/* 🌙 DARK MODE */
+body.dark {
+  background: #0f172a;
+  color: white;
+}
+
+body.dark .food-bg::after {
+  background: rgba(0,0,0,0.6);
+}
+
+body.dark .glass,
+body.dark .glass-card {
+  background: rgba(0,0,0,0.4);
+}
+
+/* 🌙 BUTTON */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border: none;
+  background: #04E069;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}

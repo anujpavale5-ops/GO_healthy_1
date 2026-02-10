@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Go Healthy</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cursor.css">
+</head>
+
+<body style="display:flex; align-items:center; justify-content:center; height:100vh;">
+
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Navbar Back Link -->
+    <a href="index.html"
+        style="position:absolute; top:20px; left:20px; text-decoration:none; display:flex; align-items:center; gap:5px; color:var(--text-main); font-weight:600;">
+        &larr; Back to Home
+    </a>
+
+    <!-- Sign In Card -->
+    <div class="glass-card animate-fade-up" style="padding: 40px; width: 100%; max-width: 400px; text-align: center;">
+        <div style="margin-bottom: 20px;">
+            <div class="logo-text" style="font-size: 2rem;">Go <span>Healthy</span></div>
+            <p style="color: var(--text-secondary); margin-top: 5px;">Welcome back!</p>
+        </div>
+
+        <form>
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label
+                    style="font-size: 0.9em; font-weight: 600; color: var(--text-main); display:block; margin-bottom: 5px;">Email
+                    address</label>
+                <input type="email" class="form-input" placeholder="name@example.com" required>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 20px;">
+                <label
+                    style="font-size: 0.9em; font-weight: 600; color: var(--text-main); display:block; margin-bottom: 5px;">Password</label>
+                <input type="password" class="form-input" placeholder="Password" required>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; font-size: 0.9em;">
+                <label
+                    style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text-secondary);">
+                    <input type="checkbox" style="accent-color: var(--primary-green);"> Remember me
+                </label>
+                <a href="#" style="color: var(--primary-green); text-decoration: none;">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; cursor: pointer;">Sign in</button>
+        </form>
+
+        <p style="margin-top: 20px; font-size: 0.9em; color: var(--text-secondary);">
+            Don't have an account? <a href="#"
+                style="color: var(--primary-green); text-decoration: none; font-weight: 600;">Sign up</a>
+        </p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="cursor.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
